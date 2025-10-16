@@ -1,0 +1,255 @@
+/* Global Styles & Resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    background-color: #f9f9f9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 1000;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+header .logo a {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+}
+
+header nav ul li {
+    margin-left: 30px;
+}
+
+header nav ul li a {
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Main Content */
+main {
+    padding-top: 80px; /* Offset for fixed header */
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 3.5vw;
+    font-weight: 500;
+    z-index: 10;
+    position: relative;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.slider img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.slider img.active {
+    opacity: 1;
+}
+
+/* Contents Section */
+.contents {
+    padding: 100px 40px;
+    background-color: #fff;
+    text-align: center;
+}
+
+.contents h2 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 80px;
+}
+
+.contents .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.contents .grid-item a {
+    display: block;
+}
+
+.contents .grid-item img {
+    margin-bottom: 20px;
+}
+
+.contents .grid-item h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.contents .grid-item p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Statement Section */
+.statement {
+    padding: 120px 40px;
+    text-align: center;
+}
+
+.statement h2 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+.statement p {
+    font-size: 2.5rem;
+    line-height: 1.5;
+    margin-bottom: 60px;
+    font-weight: 300;
+}
+
+.statement a {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 1px solid #333;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.statement a:hover {
+    background-color: #333;
+    color: #fff;
+    opacity: 1;
+}
+
+/* Footer */
+footer {
+    padding: 60px 40px;
+    background-color: #fff;
+    border-top: 1px solid #e0e0e0;
+    text-align: center;
+}
+
+.footer-nav {
+    margin-bottom: 30px;
+}
+
+.footer-nav a {
+    margin: 0 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.social a {
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+footer p {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+    header nav {
+        display: none; /* Simple responsive behavior for now */
+    }
+    .hero h1 {
+        font-size: 6vw;
+    }
+    .contents {
+        padding: 60px 20px;
+    }
+    .contents .grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .statement {
+        padding: 80px 20px;
+    }
+    .statement p {
+        font-size: 1.8rem;
+    }
+}
